@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado Mixto | Tienda virtual</title>
+<style>
+:root{--red:#e3262e;--blue:#123b91;--yellow:#ffd52a;--green:#168b42;--ink:#182033;--muted:#687187;--paper:#fffdf5}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,var(--red),#f04b25 45%,var(--yellow));color:white;padding:24px 18px 30px}
+.wrap{max-width:1100px;margin:auto}.brand{display:flex;align-items:center;gap:14px}.mark{width:58px;height:58px;border-radius:18px;background:white;color:var(--blue);display:grid;place-items:center;font-size:32px;box-shadow:0 5px 15px #0002}
+h1{font-size:clamp(28px,5vw,44px);line-height:1;margin:0;text-shadow:2px 3px 0 #0003}header p{margin:10px 0 0;font-weight:600}
+.topnote{margin-top:20px;background:#ffffffdf;color:#17306d;padding:12px 15px;border-radius:14px;font-weight:650}
+main{padding:22px 16px 50px}.bar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+h2{margin:0 0 12px;font-size:24px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:white;border-radius:18px;padding:15px;box-shadow:0 5px 18px #1820330d;border:1px solid #e9edf4}
+.photo{height:125px;border-radius:13px;background:linear-gradient(135deg,#fff4c4,#ffe8e8);display:grid;place-items:center;font-size:66px}
+.card h3{margin:12px 0 2px;font-size:19px}.price{font-size:21px;font-weight:800;color:var(--blue)}
+.unit{font-size:13px;color:var(--muted)}button{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:white;font-weight:750;font-size:15px;cursor:pointer}
+button:hover{filter:brightness(1.08)}button.secondary{background:#e9eefb;color:var(--blue)}button.red{background:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.panel{background:white;border-radius:18px;padding:18px;box-shadow:0 5px 18px #1820330d;border:1px solid #e9edf4}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 10px;border-radius:8px}
+.total{display:flex;justify-content:space-between;margin-top:12px;font-weight:800}.grand{font-size:22px;color:var(--green)}
+label{display:block;font-size:14px;font-weight:700;margin:13px 0 5px}input,select,textarea{width:100%;border:1px solid #d7ddeb;border-radius:10px;padding:11px;font:inherit;background:white}
+.notice{background:#fff8db;border:1px solid #f4df8d;border-radius:12px;padding:11px;font-size:13px;color:#624d00;margin-top:12px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+.hidden{display:none}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.brand{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="mark">🛒</div><div><h1>MERCADO MIXTO</h1><p>Todo lo que necesitas, en un solo lugar</p></div></div>
+  <div class="topnote">🛍️ Compra fácil · Recogida en tienda o entrega a domicilio · Pago presencial</div><div class="topnote" id="ratebanner">USD/CUP de elTOQUE: conectando…</div>
+</div></header>
+<main class="wrap">
+  <div class="bar"><div><h2>Catálogo de productos</h2><div class="muted">Precios publicados en CUP. Imágenes ilustrativas.</div></div><button class="secondary" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Ver carrito (<span id="count">0</span>)</button></div>
+  <div class="layout">
+    <section><div class="grid" id="products"></div></section>
+    <aside class="panel" id="cart">
+      <h2>Tu carrito</h2><div id="items" class="muted">Todavía no has añadido productos.</div>
+      <div id="totals" class="hidden">
+        <div class="total"><span>Subtotal</span><span id="subtotal">0 CUP</span></div>
+        <div class="total"><span>Recargo transferencia (15%)</span><span id="fee">0 CUP</span></div>
+        <div class="total grand"><span>Total</span><span id="grand">0 CUP</span></div><div class="total" id="usdtotalrow" style="display:none"><span>Equivalente USD</span><span id="usdtotal">—</span></div>
+      </div>
+      <label for="payment">Forma de pago presencial</label>
+      <select id="payment" onchange="renderCart()"><option value="cash">Efectivo CUP</option><option value="transfer">Transferencia CUP (+15%)</option><option value="usd">Efectivo USD</option></select>
+      <div id="usdnote" class="notice hidden">Consultando la tasa USD de elTOQUE…</div>
+      <label for="delivery">Entrega</label>
+      <select id="delivery"><option>Recogida en tienda</option><option>Entrega a domicilio</option></select>
+      <label for="customer">Nombre del cliente</label><input id="customer" placeholder="Tu nombre">
+      <label for="phone">Teléfono de contacto</label><input id="phone" placeholder="Tu teléfono" inputmode="tel">
+      <label for="address">Dirección (si solicita domicilio)</label><input id="address" placeholder="Dirección de entrega">
+      <label for="notes">Notas del pedido (opcional)</label><textarea id="notes" rows="2" placeholder="Indicaciones adicionales"></textarea>
+      <button class="red" style="width:100%;margin-top:15px" onclick="placeOrder()">Preparar pedido</button>
+      <div class="notice">Prototipo de demostración: el pedido todavía no se envía a la tienda. Para recibir pedidos reales hay que conectar un sistema seguro de administración y publicar la web.</div>
+      <div id="order" class="notice hidden"></div>
+    </aside>
+  </div>
+</main>
+<footer>MERCADO MIXTO · Catálogo inicial · Precios sujetos a confirmación por la tienda.</footer>
+<script>
+const products=[
+ {id:1,name:"Arroz",price:490,unit:"la libra",emoji:"🍚"},
+ {id:2,name:"Pollo",price:500,unit:"la libra",emoji:"🍗"},
+ {id:3,name:"Picadillo",price:810,unit:"la libra",emoji:"🥩"},
+ {id:4,name:"Azúcar",price:500,unit:"la libra",emoji:"🍚"},
+ {id:5,name:"Aceite",price:2700,unit:"el litro",emoji:"🫒"}
+];
+const cart={};
+const fmt=n=>new Intl.NumberFormat("es-ES",{maximumFractionDigits:2}).format(n)+" CUP";
+function renderProducts(){
+ document.getElementById("products").innerHTML=products.map(p=>`<article class="card"><div class="photo" aria-hidden="true">${p.emoji}</div><h3>${p.name}</h3><div class="price">${fmt(p.price)}</div><div class="unit">${p.unit}</div><button style="width:100%;margin-top:12px" onclick="add(${p.id})">Añadir al carrito</button></article>`).join("");
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function change(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const entries=products.filter(p=>cart[p.id]);const count=entries.reduce((s,p)=>s+cart[p.id],0);
+ document.getElementById("count").textContent=count;
+ const items=document.getElementById("items"),totals=document.getElementById("totals");
+ if(!entries.length){items.textContent="Todavía no has añadido productos.";totals.classList.add("hidden");return}
+ items.innerHTML=entries.map(p=>`<div class="cartrow"><div><b>${p.name}</b><div class="muted">${fmt(p.price)} · ${p.unit}</div></div><div class="qty"><button class="secondary" onclick="change(${p.id},-1)">−</button><b>${cart[p.id]}</b><button class="secondary" onclick="change(${p.id},1)">+</button></div></div>`).join("");
+ const sub=entries.reduce((s,p)=>s+p.price*cart[p.id],0),method=document.getElementById("payment").value,transfer=method==="transfer",fee=transfer?sub*.15:0,total=sub+fee;
+ document.getElementById("subtotal").textContent=fmt(sub);
+ document.getElementById("fee").textContent=fmt(fee);
+ document.getElementById("grand").textContent=fmt(total);
+ totals.classList.remove("hidden");
+ document.getElementById("usdnote").classList.toggle("hidden",method!=="usd");
+ const usdRow=document.getElementById("usdtotalrow");
+ if(method==="usd"){usdRow.style.display="flex";document.getElementById("usdtotal").textContent=rateUsd?new Intl.NumberFormat("es-ES",{style:"currency",currency:"USD"}).format(total/rateUsd):"Esperando tasa…";}
+ else {usdRow.style.display="none";}
+}
+function placeOrder(){
+ const entries=products.filter(p=>cart[p.id]);
+ if(!entries.length){alert("Añade al menos un producto al carrito.");return}
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim();
+ if(!name||!phone){alert("Escribe tu nombre y teléfono de contacto.");return}
+ const sub=entries.reduce((s,p)=>s+p.price*cart[p.id],0),pay=document.getElementById("payment").value,fee=pay==="transfer"?sub*.15:0;
+ const lines=entries.map(p=>`${p.name}: ${cart[p.id]} × ${p.unit} — ${fmt(p.price*cart[p.id])}`).join("\n");
+ const usdLine=pay==="usd"?(rateUsd?`\nEquivalente USD: ${(sub+fee)/rateUsd} USD (tasa elTOQUE ${rateUsd} CUP/USD)`:"\nTasa USD no disponible; confirmar con la tienda."):"";
+ const summary=`Pedido de demostración — MERCADO MIXTO\n${name} · ${phone}\n${lines}\nSubtotal: ${fmt(sub)}\nRecargo transferencia: ${fmt(fee)}\nTotal en CUP: ${fmt(sub+fee)}${usdLine}\nPago: ${document.getElementById("payment").selectedOptions[0].text}\nEntrega: ${document.getElementById("delivery").value}\nDirección: ${document.getElementById("address").value}\nNotas: ${document.getElementById("notes").value}`;
+ const out=document.getElementById("order");out.textContent=summary+"\n\nEste resumen es local; todavía no se ha enviado a la tienda.";out.classList.remove("hidden");
+}
+
+let rateUsd=null, rateStamp=null;
+async function loadUsdRate(){
+ const banner=document.getElementById("ratebanner");
+ try{
+   const response=await fetch("/api/tasa-usd",{cache:"no-store"});
+   if(!response.ok) throw new Error("No se pudo consultar la tasa");
+   const data=await response.json();
+   rateUsd=Number(data.valor); rateStamp=`${data.fecha} ${data.hora}`;
+   banner.textContent=`USD/CUP: ${rateUsd.toLocaleString("es-ES")} CUP · Fuente: elTOQUE · ${rateStamp} (hora de La Habana)`;
+   document.getElementById("usdnote").textContent=`Tasa referencial de elTOQUE: 1 USD = ${rateUsd.toLocaleString("es-ES")} CUP. Última consulta: ${rateStamp}.`;
+ }catch(e){
+   banner.textContent="USD/CUP: tasa no disponible. La tienda debe verificar la conexión.";
+   document.getElementById("usdnote").textContent="No se pudo obtener la tasa de elTOQUE. No se calculará un importe USD hasta recuperar la conexión.";
+ }
+ renderCart();
+}
+
+renderProducts();renderCart();loadUsdRate();setInterval(loadUsdRate,60000);
+</script>
+</body></html>
