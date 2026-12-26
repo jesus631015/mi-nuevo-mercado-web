@@ -1,0 +1,13 @@
+
+{
+  "name": "mercado-mixto",
+  "version": "1.0.0",
+  "description": "Tienda online Mercado Mixto",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
