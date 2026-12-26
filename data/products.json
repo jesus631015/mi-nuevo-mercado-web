@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Arroz",
+    "price": 490,
+    "unit": "libra"
+  },
+  {
+    "id": 2,
+    "name": "Pollo",
+    "price": 500,
+    "unit": "libra"
+  },
+  {
+    "id": 3,
+    "name": "Picadillo",
+    "price": 810,
+    "unit": "libra"
+  },
+  {
+    "id": 4,
+    "name": "Azúcar",
+    "price": 500,
+    "unit": "libra"
+  },
+  {
+    "id": 5,
+    "name": "Aceite",
+    "price": 2700,
+    "unit": "litro"
+  }
+]
